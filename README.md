@@ -250,6 +250,29 @@ The result is a much more reliable pipeline for quantitative analysis.
 
 ---
 
+## 🧩 LLM Design
+
+**Structured extraction.** Gemini ([model name]) is prompted to return fields
+defined by a schema, such as plan names, monthly prices and plan limits
+(see the Netflix India demo), instead of free text. Pydantic v2 validates every
+response before it reaches PostgreSQL. [One line on what the prompt tells
+Gemini to do if a field is missing.]
+
+**Role-based agents.** Two CrewAI agents run in sequence. The Senior Financial
+Analyst reads validated metrics from PostgreSQL; the Lead Market Strategist
+receives the analyst's findings as context and writes a BLUF-format executive
+brief. Splitting the roles keeps each prompt narrow and passes only validated
+numbers downstream.
+
+**Tool integration.** Agents reach the data through tools backed by the CRUD
+layer (for example, "Fetch Competitor Financial Metrics"), so figures come from
+the database, not from model memory. [List your other tools, if any.]
+
+**Evaluation.** No automated evaluation yet. Planned: a small test set of
+competitor pages with hand-verified values, to measure extraction accuracy.
+
+---
+
 # 🤖 Phase 2 — CrewAI Multi-Agent Intelligence
 
 Once structured competitor information has been stored in PostgreSQL, the multi-agent analysis pipeline begins.
